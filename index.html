@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge of the Known</title>
+<meta name="claude:search" content="An interactive 3D island of knowledge where every lighthouse is a science mystery recently cracked with AI and every lantern in the fog is one still unsolved. Sail around, open case files with plain-English explanations and play with 2D and 3D models of each idea, across maths, physics, chemistry, biology and more.">
+<meta name="description" content="Science mysteries recently cracked with AI, and the ones still unsolved, explained simply with interactive 3D and 2D models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%230d262e%27/%3E%3Ccircle cx=%2716%27 cy=%2713%27 r=%275%27 fill=%27%23ffcf5a%27/%3E%3Cpath d=%27M4 23q12-6 24 0v9H4z%27 fill=%27%23d8bf8a%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "./vendor/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="sea" aria-label="3D island of knowledge. Use the logbook for a text list of every mystery."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<header id="brand">
+  <h1>Edge of the Known</h1>
+  <p>Mysteries cracked with AI, and the ones still waiting</p>
+</header>
+
+<nav id="dock" aria-label="Explore">
+  <div class="seg" role="radiogroup" aria-label="Show">
+    <button data-f="all" aria-checked="true" role="radio">All <b id="n-all"></b></button>
+    <button data-f="cracked" role="radio">Cracked <b id="n-cracked"></b></button>
+    <button data-f="open" role="radio">Unsolved <b id="n-open"></b></button>
+  </div>
+  <button id="btn-log">Logbook</button>
+  <button id="btn-rand">Random mystery</button>
+</nav>
+
+<section id="intro" aria-labelledby="intro-h">
+  <div class="card">
+    <p class="quote">"As our island of knowledge grows, so does the shore of our ignorance."<span>often credited to physicist John Wheeler</span></p>
+    <h2 id="intro-h">Edge of the Known</h2>
+    <p>Sail around an island built from what science knows. Along its shore, the newest land: mysteries that AI helped crack in the last few years. Out in the fog, glowing lanterns mark the great questions nobody has answered yet.</p>
+    <ul class="key">
+      <li><i class="k-light"></i><span><b>Lighthouse</b> cracked with AI's help</span></li>
+      <li><i class="k-bottle"></i><span><b>Bottle in the surf</b> a big claim, still being checked</span></li>
+      <li><i class="k-lantern"></i><span><b>Lantern in the fog</b> still unsolved</span></li>
+    </ul>
+    <p class="how">Drag to turn the island, scroll or pinch to zoom, tap any light to open its case file. Every case file has a model you can play with.</p>
+    <div class="row">
+      <button id="btn-sail" class="primary">Set sail</button>
+      <button id="btn-log2">Read the logbook instead</button>
+    </div>
+    <p class="stamp">Researched December 2026</p>
+  </div>
+</section>
+
+<aside id="log" aria-label="Logbook" hidden>
+  <div class="loghead"><h2>Logbook</h2><button id="log-x" aria-label="Close logbook">Close</button></div>
+  <div id="loglist"></div>
+</aside>
+
+<section id="case" aria-modal="true" role="dialog" aria-labelledby="case-h" hidden>
+  <div id="viz"></div>
+  <article id="file" tabindex="-1"></article>
+  <div id="casenav">
+    <button id="c-prev" aria-label="Previous mystery">←</button>
+    <button id="c-x">Back to the island</button>
+    <button id="c-next" aria-label="Next mystery">→</button>
+  </div>
+</section>
+
+<noscript><p style="padding:2rem;color:#fff">This page needs JavaScript and WebGL to show the island.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
