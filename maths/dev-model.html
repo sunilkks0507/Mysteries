@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Model test bench</title>
+<link rel="stylesheet" href="css/maths.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js", "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js" } }</script>
+<style>html,body{overflow:hidden;height:100%;margin:0;background:#0e1030}#viz{position:fixed;inset:0;display:flex;flex-direction:column}</style>
+</head><body><div id="viz"></div>
+<script type="module">
+// Dev-only bench: dev-model.html?m=<visual>&level=<explorer|builder|scholar|frontier>
+const q = new URLSearchParams(location.search), all = {};
+for (const n of [1,2,3,4,5]) { try { Object.assign(all, (await import(`./js/models-${n}.js`)).models); } catch (e) { if (!String(e).includes("Failed to fetch")) console.error("models-" + n, e); } }
+const f = all[q.get("m")]; if (!f) document.body.append("no model " + q.get("m"));
+else { window.__cleanup = f(document.querySelector("#viz"), { level: q.get("level") || "explorer" }); }
+window.__ready = true;
+</script></body></html>
