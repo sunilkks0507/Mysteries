@@ -57,14 +57,14 @@ function doubleSlit(host) {
   return stage2d(host, api => {
     const { ctx, ui } = api;
     let d = 0.25, which = false, rate = 40;
+    const BINS = 80, hist = new Float32Array(BINS); let dots = [], flying = [], total = 0, acc = 0;
+    function reset() { hist.fill(0); dots = []; flying = []; total = 0; }
     const lam = 500e-9, L = 1, a = 0.04e-3, Y = 10; // screen spans +-10 mm
     ui.slider("Slit gap", 0.1, 0.6, 0.01, 0.25, v => { d = v; reset(); return v.toFixed(2) + " mm"; });
     ui.slider("Particles/s", 5, 300, 5, 40, v => { rate = v; return v + ""; });
     ui.toggle(["Don't look", "Watch the slits"], i => { which = i === 1; reset(); });
     ui.button("Clear", () => reset());
     const read = ui.readout();
-    const BINS = 80, hist = new Float32Array(BINS); let dots = [], flying = [], total = 0, acc = 0;
-    function reset() { hist.fill(0); dots = []; flying = []; total = 0; }
     const sinc = x => Math.abs(x) < 1e-6 ? 1 : Math.sin(x) / x;
     function pdf(ymm) {
       const y = ymm * 1e-3, e = sinc(Math.PI * a * y / (lam * L)), env = e * e;
