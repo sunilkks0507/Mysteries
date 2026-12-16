@@ -44,6 +44,8 @@ button.primary { background: var(--gold); color: #1a1200; border-color: var(--go
 .seg.lvl small { font-weight: 500; opacity: .7; }
 
 #intro { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; background: radial-gradient(ellipse at 50% 55%, rgba(5,8,22,.6), rgba(5,8,22,.95)); z-index: 10; transition: opacity .6s; overflow: auto; }
+body:has(#intro:not([hidden]):not(.gone)) #labels { opacity: 0; }
+#labels { transition: opacity .6s; }
 #intro.gone { opacity: 0; pointer-events: none; }
 #intro .card { max-width: 660px; }
 #intro h2 { font: 700 clamp(40px, 7vw, 76px)/1 var(--serif); margin: 10px 0 16px; background: linear-gradient(90deg, #ffe7a0, var(--gold) 40%, var(--sky)); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -144,15 +146,17 @@ body[data-level="3"] #file { --lcd: #c23a78; }
 #topicnav button { pointer-events: auto; }
 
 @media (max-width: 860px) {
-  #topic { grid-template-columns: 1fr; grid-template-rows: minmax(300px, 54vh) 1fr; }
+  #topic { grid-template-columns: 1fr; grid-template-rows: minmax(320px, 60vh) 1fr; }
   #topicnav { width: 100%; position: fixed; }
-  .ctrl { padding-bottom: 12px; }
+  .ctrl { padding: 8px 12px 10px; gap: 6px 10px; max-height: 42%; overflow: auto; }
+  .sl input[type=range] { width: 130px; }
   #file { padding-bottom: 90px; }
   #brand p { display: none; }
   #back { top: 16px; right: 12px; font-size: 12px; padding: 6px 10px; }
   .lab { font-size: 11px; }
   .levels { grid-template-columns: repeat(2, 1fr); }
-  #dock .seg.lvl button { padding: 8px 10px; }
+  #dock .seg.lvl { flex-wrap: nowrap; }
+  #dock .seg.lvl button { padding: 8px 9px; font-size: 14px; gap: 5px; }
   #dock .seg.lvl small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

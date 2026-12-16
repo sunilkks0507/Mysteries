@@ -4,7 +4,9 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const HOME_P = new THREE.Vector3(0, 78, 150), HOME_T = new THREE.Vector3(0, -4, 0);
+const HOME_BASE = new THREE.Vector3(0, 84, 162), HOME_P = HOME_BASE.clone(), HOME_T = new THREE.Vector3(0, -6, 0);
+// pull the camera back on narrow screens so all 15 orbits fit
+const fitHome = aspect => aspect < 0.75 ? HOME_P.set(0, 255, 185) : HOME_P.copy(HOME_BASE).multiplyScalar(aspect < 1.25 ? 1.4 : 1);
 
 // ── tiny deterministic noise for procedural textures
 function hash(x, y, s) { const v = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); }
@@ -45,7 +47,7 @@ function planetTexture(look, color, seed) {
       const v = Math.abs(fbm(nx * 2, ny * 2, seed + 3) - 0.5);
       if (v < 0.035) { h = 0.06; s = 1; l = 0.6; } else { l = hsl.l * (0.35 + n * 0.35); s = hsl.s * 0.6; }
     } else if (look === "ocean") {
-      const land = n > 0.56; l = land ? hsl.l * 0.75 : hsl.l * (0.5 + n * 0.3); h = land ? hsl.h + 0.12 : hsl.h; s = land ? 0.35 : hsl.s;
+      const land = n > 0.56; l = land ? hsl.l * 0.8 : hsl.l * (0.62 + n * 0.35); h = land ? hsl.h + 0.12 : hsl.h; s = land ? 0.35 : hsl.s;
       if (lat < 0.08 || lat > 0.92) { l = 0.92; s = 0.1; }
     } else if (look === "ice") {
       const crack = Math.abs(fbm(nx * 3, ny * 3, seed + 5, 4) - 0.5) < 0.02;
@@ -89,7 +91,7 @@ export function createSystem(canvas, meta, { onPick, onHover, onSun }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.3, 3000); camera.position.copy(HOME_P);
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.06; controls.minDistance = 12; controls.maxDistance = 320;
+  controls.enableDamping = true; controls.dampingFactor = 0.06; controls.minDistance = 12; controls.maxDistance = 420;
   controls.autoRotate = !reduced; controls.autoRotateSpeed = 0.18; controls.target.copy(HOME_T); controls.enablePan = false;
 
   // backdrop: nebula sphere + stars
@@ -217,9 +219,9 @@ export function createSystem(canvas, meta, { onPick, onHover, onSun }) {
     const out = tmp.copy(wp).setY(0).normalize();
     const d = p.size * 5 + 6;
     flight = { fromP: camera.position.clone(), toP: new THREE.Vector3(wp.x + out.x * d, wp.y + d * 0.45, wp.z + out.z * d), fromT: controls.target.clone(), toT: wp.clone(), t: 0 };
-    follow = p;
+    follow = p; atHome = false;
   }
-  function home() { follow = null; flight = { fromP: camera.position.clone(), toP: HOME_P.clone(), fromT: controls.target.clone(), toT: HOME_T.clone(), t: 0 }; }
+  function home() { follow = null; atHome = true; flight = { fromP: camera.position.clone(), toP: HOME_P.clone(), fromT: controls.target.clone(), toT: HOME_T.clone(), t: 0 }; }
 
   function project(m) {
     const p = pOf(m); if (!p) return { front: false, x: 0, y: 0, z: 1 };
@@ -233,7 +235,8 @@ export function createSystem(canvas, meta, { onPick, onHover, onSun }) {
   function setLevel(i) { glowMat.color.set(LEVEL_GLOW[i] || LEVEL_GLOW[0]); }
 
   let paused = false, orbiting = !reduced, highlight = null;
-  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  let atHome = true;
+  function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = camera.aspect < 0.75 ? 68 : 50; camera.updateProjectionMatrix(); fitHome(camera.aspect); if (atHome && !flight) camera.position.copy(HOME_P); }
   new ResizeObserver(resize).observe(canvas); resize();
 
   const clock = new THREE.Clock(), listeners = [];
