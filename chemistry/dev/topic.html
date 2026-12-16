@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Topic dev view</title>
+<link rel="stylesheet" href="../../css/style.css">
+<script type="importmap">{ "imports": { "three": "../../vendor/three.module.min.js", "three/addons/controls/OrbitControls.js": "../../vendor/OrbitControls.js" } }</script>
+<style>#case{position:fixed}#file h4{margin:16px 0 4px}</style>
+</head><body>
+<section id="case"><div id="viz"></div><article id="file"></article></section>
+<script type="module">
+const p = new URLSearchParams(location.search), id = p.get("t"), lv = p.get("l") || "explorer";
+const t = (await import(`../js/topics/${id}.js`)).default, L = t.levels[lv];
+document.getElementById("file").innerHTML = `<h2>${t.icon} ${t.title} · ${lv}</h2><p class="hook">${t.hook}</p><p class="analogy">${t.analogy}</p><h3>${L.title}</h3>${L.body.map(x => `<p>${x}</p>`).join("")}<h4>Try it</h4><p>${L.try}</p><h4>Key</h4><ul>${L.key.map(k => `<li><b>${k[0]}</b>: ${k[1]}</li>`).join("")}</ul><h4>Quiz</h4><ol>${L.quiz.map(q => `<li>${q.q}<br><small>${q.a.map((a, i) => i === q.c ? `<b>${a}</b>` : a).join(" | ")}</small></li>`).join("")}</ol>`;
+window.__cleanup = t.model(document.getElementById("viz"), lv);
+window.__ready = true;
+</script></body></html>

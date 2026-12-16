@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecule Lab · Chemistry from age 10 to PhD</title>
+<meta name="claude:search" content="An interactive 3D chemistry lab where you walk a glowing path through 15 stations, from states of matter and atoms to batteries, polymers and drug design. Each topic is explained at four depths, from age 10 to PhD research, with a hands-on 3D or 2D model, key ideas and a quiz. Works like an explorable science museum or virtual chemistry classroom.">
+<meta name="description" content="An interactive 3D chemistry lab with 15 topics, from states of matter to drug design, each explained at four depths: Explorer (10+), Builder (14+), Scholar (university) and Frontier (PhD), with hands-on models and quizzes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%230a1d24%27/%3E%3Cpath d=%27M12 6h8v2h-1v6l6 10a2 2 0 0 1-2 3H9a2 2 0 0 1-2-3l6-10V8h-1z%27 fill=%27%236fd3ff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/chem.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="sea" aria-label="3D chemistry lab. Use the topic list for a text version."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<header id="brand">
+  <h1>Molecule Lab</h1>
+  <p>Chemistry from age 10 to PhD, one station at a time</p>
+</header>
+
+<nav id="dock" aria-label="Explore">
+  <div class="seg" id="levels" role="radiogroup" aria-label="Depth level"></div>
+  <button id="btn-log">Topics</button>
+  <button id="btn-rand">Surprise me</button>
+</nav>
+
+<section id="intro" aria-labelledby="intro-h">
+  <div class="card">
+    <p class="quote">"All things are made of atoms, little particles that move around in perpetual motion, attracting each other when they are a little distance apart, but repelling upon being squeezed into one another."<span>Richard Feynman, The Feynman Lectures on Physics</span></p>
+    <h2 id="intro-h">Molecule Lab</h2>
+    <p>Walk the glowing path through 15 stations, from what everything is made of to how medicines are designed. Every station works at four depths, so you can start simple and keep going all the way to today's research.</p>
+    <ul class="lvkey" id="lvkey"></ul>
+    <p class="how">Drag to turn the lab, scroll or pinch to zoom, tap a station to open it. Each one has a model to play with and a quick quiz. Answer all three questions right to light up that level's gem.</p>
+    <div class="row">
+      <button id="btn-go" class="primary">Enter the lab</button>
+      <button id="btn-log2">See the topic list</button>
+    </div>
+    <p class="stamp">Researched December 2026 · part of the Mysteries project</p>
+  </div>
+</section>
+
+<aside id="log" aria-label="Topic list" hidden>
+  <div class="loghead"><h2>Topics</h2><button id="log-x" aria-label="Close topic list">Close</button></div>
+  <div id="loglist"></div>
+</aside>
+
+<section id="case" aria-modal="true" role="dialog" aria-labelledby="case-h" hidden>
+  <div id="viz"></div>
+  <article id="file" tabindex="-1"></article>
+  <div id="casenav">
+    <button id="c-prev" aria-label="Previous topic">←</button>
+    <button id="c-x">Back to the lab</button>
+    <button id="c-next" aria-label="Next topic">→</button>
+  </div>
+</section>
+
+<noscript><p style="padding:2rem;color:#fff">This page needs JavaScript and WebGL to show the lab.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
