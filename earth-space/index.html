@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core to Cosmos · Earth &amp; Space</title>
+<meta name="description" content="An interactive 3D journey from Earth's core to the edge of the galaxy. Nine Earth and space science topics, each at four depth levels from age 10 to PhD, with hands-on models and quizzes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%23050b14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%233fb6d9%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23ffb347%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="space" aria-label="3D journey from Earth's core to the galaxy. Use the topic list for a text version."></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<header id="brand">
+  <a id="home" href="../">← All subjects</a>
+  <h1>Core to Cosmos</h1>
+  <p>Earth &amp; space science, from the centre of the planet to the edge of the galaxy</p>
+</header>
+
+<nav id="rail" aria-label="Fly to a scale">
+  <div class="track" aria-hidden="true"><i id="rail-dot"></i></div>
+  <ol id="rail-stops"></ol>
+</nav>
+
+<nav id="dock" aria-label="Explore">
+  <button id="btn-list">Topic list</button>
+  <button id="btn-rand">Surprise me</button>
+</nav>
+
+<section id="intro" aria-labelledby="intro-h">
+  <div class="card">
+    <p class="kicker">Earth &amp; Space science · 9 topics · 4 depths</p>
+    <h2 id="intro-h">Core to Cosmos</h2>
+    <p>Start at the glowing iron heart of our planet. Rise through rock, ocean and sky, past the Moon and the Sun, out to the stars and a whole galaxy. Every glowing beacon is a topic you can open, play with and get quizzed on.</p>
+    <ul class="levels">
+      <li><b>Explorer</b><span>age 10+</span><em>What is it, and why is it amazing?</em></li>
+      <li><b>Builder</b><span>age 14+</span><em>How does it work, with real numbers.</em></li>
+      <li><b>Scholar</b><span>undergrad</span><em>Why it works, with the equations.</em></li>
+      <li><b>Frontier</b><span>PhD</span><em>What experts are still arguing about.</em></li>
+    </ul>
+    <p class="how">Drag to turn, scroll or pinch to zoom, use the scale rail to fly outward, and tap a beacon to open it.</p>
+    <div class="row">
+      <button id="btn-start" class="primary">Start at the core</button>
+      <button id="btn-list2">Show the topic list</button>
+    </div>
+  </div>
+</section>
+
+<aside id="list" aria-label="Topic list" hidden>
+  <div class="listhead"><h2>All topics</h2><button id="list-x" aria-label="Close topic list">Close</button></div>
+  <div id="listbody"></div>
+</aside>
+
+<section id="topic" role="dialog" aria-modal="true" aria-labelledby="t-h" hidden>
+  <div id="viz"></div>
+  <article id="file" tabindex="-1">
+    <div id="t-head"></div>
+    <div id="lvl" class="lvl" role="radiogroup" aria-label="Depth level"></div>
+    <div id="t-body"></div>
+  </article>
+  <div id="tnav">
+    <button id="t-prev" aria-label="Previous topic">←</button>
+    <button id="t-x">Back to space</button>
+    <button id="t-next" aria-label="Next topic">→</button>
+  </div>
+</section>
+
+<noscript><p style="padding:2rem;color:#fff">This page needs JavaScript and WebGL.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
