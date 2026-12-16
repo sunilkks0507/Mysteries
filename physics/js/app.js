@@ -2,6 +2,15 @@
 import { META, RINGS, LEVELS, loadTopics } from "./topics/index.js";
 import { createSystem } from "./system.js";
 
+// Show quiz options in a stable shuffled order (seeded by the question), keeping "all/none of the above" last.
+function order(q) {
+  let h = 2166136261; for (const c of q.q) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const rand = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296;
+  const idx = q.options.map((_, j) => j), fixed = idx.filter(j => /\b(above|both|neither)\b/i.test(q.options[j])), free = idx.filter(j => !fixed.includes(j));
+  for (let i = free.length - 1; i > 0; i--) { const k = Math.floor(rand() * (i + 1)); [free[i], free[k]] = [free[k], free[i]]; }
+  return [...free, ...fixed];
+}
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ringOf = n => RINGS.find(r => n >= r.from && n <= r.to);
@@ -108,7 +117,7 @@ function render(T) {
       <div class="f${level === 0 ? " words" : ""}">${esc(key.formula)}</div><p>${esc(key.note)}</p></div>
     <div class="try"><b>Try it in the model</b><p>${esc(L.tryIt)}</p></div>
     <h3>Quick quiz</h3>
-    <div class="quiz">${(L.quiz || []).map((q, i) => `<div class="q" data-q="${i}"><p>${i + 1}. ${esc(q.q)}</p><div class="opts">${q.options.map((o, j) => `<button data-o="${j}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
+    <div class="quiz">${(L.quiz || []).map((q, i) => `<div class="q" data-q="${i}"><p>${i + 1}. ${esc(q.q)}</p><div class="opts">${order(q).map(j => `<button data-o="${j}">${esc(q.options[j])}</button>`).join("")}</div></div>`).join("")}
       <p class="score" aria-live="polite"></p></div>
     ${T.edge?.length ? `<h3>Still unsolved</h3><p>These open mysteries live on the Edge of the Known island:</p><div class="edge">${T.edge.map(id => `<a href="../index.html#${esc(id)}">${esc(id.replace(/-/g, " "))}</a>`).join("")}</div>` : ""}
     <h3>Sources and further reading</h3><ol>${(T.sources || []).map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ol>
@@ -117,7 +126,7 @@ function render(T) {
 $("#file").addEventListener("click", e => {
   const b = e.target.closest(".opts button"); if (!b || b.disabled || !current) return;
   const qEl = b.closest(".q"), q = current.levels[LEVELS[level].key].quiz[+qEl.dataset.q], pick = +b.dataset.o;
-  qEl.querySelectorAll("button").forEach((x, j) => { x.disabled = true; if (j === q.answer) x.classList.add("right"); else if (j === pick) x.classList.add("wrong"); });
+  qEl.querySelectorAll("button").forEach(x => { const j = +x.dataset.o; x.disabled = true; if (j === q.answer) x.classList.add("right"); else if (j === pick) x.classList.add("wrong"); });
   qEl.dataset.ok = pick === q.answer ? 1 : 0;
   const why = document.createElement("p"); why.className = "why"; why.textContent = (pick === q.answer ? "Yes! " : "Not quite. ") + q.why; qEl.append(why);
   const all = [...document.querySelectorAll("#file .q")], done = all.filter(x => x.dataset.ok != null);
