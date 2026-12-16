@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Living Scale: biology from planet to atom</title>
+<meta name="description" content="An interactive 3D journey through biology, zooming from the whole living planet down to a single atom. Fifteen topics, each with a playable model and explanations for ages 10 to PhD.">
+<meta name="claude:search" content="The Living Scale: zoom through five scale stations, planet, organism, cell, molecule and atom, and open biology topics from evolution to CRISPR, each with an interactive model, a quiz and four reading levels from Explorer (age 10) to Frontier (PhD).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2716%27 fill=%27%230a1a2e%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%279%27 fill=%27%235fe0c8%27 opacity=%27.35%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%274%27 fill=%27%23ffcf5a%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="world" aria-label="3D journey from a living planet down to a single atom. Use the Field guide for a text list of every topic."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<header id="brand">
+  <h1>The Living Scale</h1>
+  <p>Biology from planet to atom, for ages 10 to PhD</p>
+</header>
+
+<nav id="ruler" aria-label="Zoom level">
+  <div class="track" aria-hidden="true"><i id="ruler-mark"></i></div>
+  <ol id="stops"></ol>
+</nav>
+
+<div id="arrive" role="status" aria-live="polite"><small></small><b></b><span></span></div>
+
+<nav id="dock" aria-label="Explore">
+  <div class="seg" id="lvl" role="radiogroup" aria-label="Reading level"></div>
+  <div class="grp">
+    <button id="btn-up" aria-label="Zoom out to the bigger scale">Zoom out ↑</button>
+    <button id="btn-down" aria-label="Zoom in to the smaller scale">Zoom in ↓</button>
+  </div>
+  <div class="grp">
+    <button id="btn-guide">Field guide</button>
+    <button id="btn-rand">Surprise me</button>
+  </div>
+</nav>
+
+<section id="intro" aria-labelledby="intro-h" role="dialog" aria-modal="true">
+  <div class="card">
+    <p class="kicker">A journey through 14 orders of magnitude</p>
+    <h2 id="intro-h">The Living Scale</h2>
+    <p>Start with the whole living planet and dive down: into a body, into one of its cells, onto a strand of DNA, and finally into a single atom of carbon. At every stop, glowing orbs open a topic with a model you can play with, explained at the depth you choose.</p>
+    <h3>Who's exploring?</h3>
+    <div class="levels" id="intro-levels"></div>
+    <p class="how">Drag to look around, scroll or pinch to zoom, tap a glowing orb to open a topic. Use the ruler on the left, or the Zoom buttons, to travel between scales. You can change level any time.</p>
+    <div class="row"><button id="btn-guide2" class="ghost">Open the field guide instead</button></div>
+    <p class="stamp">15 topics · 5 scales · written December 2026</p>
+  </div>
+</section>
+
+<aside id="guide" aria-label="Field guide" role="dialog" hidden>
+  <div class="guidehead"><h2>Field guide</h2><button id="guide-x" aria-label="Close field guide">Close</button></div>
+  <p class="guidesub">Every topic, from the biggest scale to the smallest. Ticks show your quiz answers at each level.</p>
+  <div id="guidelist"></div>
+</aside>
+
+<section id="topic" aria-modal="true" role="dialog" aria-labelledby="topic-h" hidden>
+  <div id="viz"></div>
+  <article id="read" tabindex="-1"></article>
+  <div id="topicnav">
+    <button id="t-prev" aria-label="Previous topic">←</button>
+    <button id="t-x">Back to the world</button>
+    <button id="t-next" aria-label="Next topic">→</button>
+  </div>
+</section>
+
+<noscript><p style="padding:2rem;color:#fff">This page needs JavaScript (and ideally WebGL) to show the journey.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
