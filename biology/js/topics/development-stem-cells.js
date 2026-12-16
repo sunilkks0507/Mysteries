@@ -130,7 +130,6 @@ export default {
     },
   },
   sources: [
-    ["Biology 2e, Cell Differentiation and Stem Cells — OpenStax", "https://openstax.org/books/biology-2e/pages/1-introduction"],
     ["The Nobel Prize in Physiology or Medicine 2012: Gurdon and Yamanaka — NobelPrize.org", "https://www.nobelprize.org/prizes/medicine/2012/press-release/"],
     ["Takahashi & Yamanaka, Induction of pluripotent stem cells from mouse embryonic and adult fibroblast cultures — Cell, 2006", "https://doi.org/10.1016/j.cell.2006.07.024"],
     ["Weatherbee et al., Pluripotent stem cell-derived model of the post-implantation human embryo — Nature, 2023", "https://doi.org/10.1038/s41586-023-06368-y"],

@@ -108,9 +108,9 @@ export default {
     },
   },
   sources: [
-    ["Microbiology, bacterial growth and the growth curve — OpenStax", "https://openstax.org/books/microbiology/pages/9-2-oxygen-ph-and-osmotic-requirements-for-microbial-growth"],
-    ["Biology 2e, Chapter 22: Prokaryotes and Viruses — OpenStax", "https://openstax.org/books/biology-2e/pages/22-introduction"],
-    ["Antibiotic resistance — Khan Academy", "https://www.khanacademy.org/science/ap-biology"],
+    ["Microbiology, 9.1 How Microbes Grow (the growth curve) — OpenStax", "https://openstax.org/books/microbiology/pages/9-1-how-microbes-grow"],
+    ["Biology 2e, Chapter 22: Prokaryotes: Bacteria and Archaea — OpenStax", "https://openstax.org/books/biology-2e/pages/22-introduction"],
+    ["AP Biology — Khan Academy", "https://www.khanacademy.org/science/ap-biology"],
     ["Naghavi et al., Global burden of bacterial antimicrobial resistance 1990-2021 — The Lancet, 2024", "https://doi.org/10.1016/S0140-6736(24)01867-1"],
     ["Dedrick et al., Engineered bacteriophages for treatment of a patient with a disseminated drug-resistant Mycobacterium abscessus — Nature Medicine, 2019", "https://doi.org/10.1038/s41591-019-0437-z"],
     ["Coale et al., Nitrogen-fixing organelle in a marine alga — Science, 2024", "https://doi.org/10.1126/science.adk1075"],

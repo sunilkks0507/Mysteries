@@ -138,7 +138,7 @@ export default {
     ["Nurk et al., The complete sequence of a human genome — Science, 2022", "https://doi.org/10.1126/science.abj6987"],
     ["Liao et al., A draft human pangenome reference — Nature, 2023", "https://doi.org/10.1038/s41586-023-05896-x"],
     ["Cheng et al., Accurate proteome-wide missense variant effect prediction with AlphaMissense — Science, 2023", "https://doi.org/10.1126/science.adg7492"],
-    ["Evo 2: genome modelling and design across all domains of life — Arc Institute, 2025", "https://arcinstitute.org/news/evo2"],
+    ["AI can now model and design the genetic code for all domains of life with Evo 2 — Arc Institute, 2025", "https://arcinstitute.org/news/evo2"],
   ],
 
   visual(host) {

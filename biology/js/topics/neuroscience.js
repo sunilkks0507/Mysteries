@@ -97,7 +97,7 @@ export default {
     ["OpenStax Biology 2e: The nervous system, neurons and glial cells", "https://openstax.org/books/biology-2e/pages/35-1-neurons-and-glial-cells"],
     ["Nobel Prize 1963: Hodgkin, Huxley and Eccles", "https://www.nobelprize.org/prizes/medicine/1963/summary/"],
     ["Dorkenwald et al., Neuronal wiring diagram of an adult brain (FlyWire), Nature, 2024", "https://doi.org/10.1038/s41586-024-07558-y"],
-    ["MICrONS Consortium, Functional connectomics spanning multiple areas of mouse visual cortex, Nature, 2025", "https://www.nih.gov/news-events/news-releases/scientists-map-unprecedented-detail-connections-visual-perception-mouse-brain"],
+    ["NIH news release on the MICrONS Consortium mouse visual cortex connectome (Nature, 2025)", "https://www.nih.gov/news-events/news-releases/scientists-map-unprecedented-detail-connections-visual-perception-mouse-brain"],
     ["Willett et al., A high-performance speech neuroprosthesis, Nature, 2023", "https://doi.org/10.1038/s41586-023-06377-x"],
   ],
   visual(host) {
