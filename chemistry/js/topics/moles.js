@@ -23,7 +23,7 @@ export default {
   id: "moles",
   num: 6,
   title: "Moles & stoichiometry",
-  icon: "⚖️",
+  icon: "🔢",
   hook: "A single drop of water holds more molecules than there are stars in the observable universe. So how do chemists count them?",
   analogy: "Bakers don't count grains of flour, they weigh them. Shopkeepers sell eggs by the dozen. Chemists do both: a mole is a chemist's 'dozen', just a ridiculously big one, and you count moles by weighing.",
   levels: {

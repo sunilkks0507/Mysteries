@@ -68,7 +68,7 @@ export default {
   id: "organic",
   num: 11,
   title: "Organic chemistry",
-  icon: "🧬",
+  icon: "🌿",
   hook: "Carbon is in every living thing, from your DNA to a tree's leaves. Over a hundred million carbon compounds are known. Why is one element so good at building?",
   analogy: "Carbon is the LEGO brick of chemistry. Each carbon has four studs, so it can click onto four other atoms, including other carbons. Snap them into chains, branches and rings, add a few special pieces, and you can build almost anything.",
   levels: {
