@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>topic harness</title>
+<link rel="stylesheet" href="../../css/style.css">
+<script type="importmap">{ "imports": { "three": "../../../vendor/three.module.min.js", "three/addons/controls/OrbitControls.js": "../../../vendor/OrbitControls.js" } }</script>
+<style>html,body{overflow:hidden;margin:0;background:#0c1f24;color:#f3ece0;font-family:system-ui}#viz{position:fixed;left:0;top:0;bottom:0;width:58%;display:flex;flex-direction:column}#out{position:fixed;right:0;top:0;width:42%;bottom:0;overflow:auto;padding:12px;font-size:12px;white-space:pre-wrap;background:#fbfaf6;color:#13262c}.stagebox{flex:1;position:relative}.stagebox canvas{position:absolute;inset:0;width:100%;height:100%}.ctrl{display:flex;flex-wrap:wrap;gap:10px;padding:10px;background:#081a20}</style>
+</head><body><div id="viz"></div><pre id="out"></pre>
+<script type="module">
+const id = new URLSearchParams(location.search).get("t");
+const m = (await import(`./${id}.js`)).default;
+document.getElementById("out").textContent = JSON.stringify({ ...m, visual: undefined }, null, 1);
+window.__cleanup = m.visual(document.getElementById("viz"));
+window.__ok = true;
+</script></body></html>
