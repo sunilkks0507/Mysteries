@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit City: Computer Science &amp; AI</title>
+<meta name="claude:search" content="An interactive 3D circuit board where every chip is a big idea in computer science and AI: binary and logic gates, algorithms, data structures, how the internet works, cryptography, machine learning and neural networks, P vs NP and computation theory, and quantum computing. Each topic has four depth levels, from age 10 Explorer to PhD Frontier, with stories, analogies, hands-on models, quizzes and sources.">
+<meta name="description" content="Computer science and AI from age 10 to PhD: a 3D circuit board of eight big ideas, each with four depth levels, interactive models and quizzes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b2a1c%27/%3E%3Crect x=%279%27 y=%279%27 width=%2714%27 height=%2714%27 rx=%272%27 fill=%27%23181b1d%27 stroke=%27%233ddc84%27 stroke-width=%271.5%27/%3E%3Cpath d=%27M12 9V4M16 9V4M20 9V4M12 23v5M16 23v5M20 23v5M9 12H4M9 16H4M9 20H4M23 12h5M23 16h5M23 20h5%27 stroke=%27%23e0a36a%27 stroke-width=%271.6%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="board" aria-label="3D circuit board of computer science topics. Use the Map button for a text list of every topic."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<header id="brand">
+  <h1>Circuit City</h1>
+  <p>Computer science &amp; AI, from age 10 to PhD</p>
+</header>
+<a id="back" href="../index.html">← Edge of the Known</a>
+
+<nav id="dock" aria-label="Explore">
+  <div class="seg" id="lvl-dock" role="radiogroup" aria-label="Your level"></div>
+  <button id="btn-map">Map</button>
+  <button id="btn-rand">Random chip</button>
+</nav>
+
+<section id="intro" aria-labelledby="intro-h">
+  <div class="card">
+    <p class="kicker">// boot sequence complete</p>
+    <h2 id="intro-h">Circuit City</h2>
+    <p>Every computer, phone and AI runs on a few big ideas. Here each idea is a chip on a glowing circuit board, and the light racing along the copper is data on its way. Tap a chip to open it up.</p>
+    <p class="levels-h">Pick how deep you want to go. You can switch any time, inside any chip.</p>
+    <div id="lvl-intro" class="lvlgrid" role="radiogroup" aria-label="Your level"></div>
+    <p class="how">Drag to turn the board, scroll or pinch to zoom. Each chip has a story, an analogy, a model to play with, a 3-question quiz and sources.</p>
+    <div class="row">
+      <button id="btn-go" class="primary">Power on</button>
+      <button id="btn-map2">Show the map instead</button>
+    </div>
+    <p class="stamp">Researched December 2026</p>
+  </div>
+</section>
+
+<aside id="map" aria-label="Map of topics" hidden>
+  <div class="maphead"><h2>Map</h2><button id="map-x" aria-label="Close map">Close</button></div>
+  <div id="maplist"></div>
+</aside>
+
+<section id="topic" aria-modal="true" role="dialog" aria-labelledby="topic-h" hidden>
+  <div id="viz"></div>
+  <article id="file" tabindex="-1"></article>
+  <div id="topicnav">
+    <button id="t-prev" aria-label="Previous topic">←</button>
+    <button id="t-x">Back to the board</button>
+    <button id="t-next" aria-label="Next topic">→</button>
+  </div>
+</section>
+
+<noscript><p style="padding:2rem;color:#fff">This page needs JavaScript and WebGL to show the circuit board.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
