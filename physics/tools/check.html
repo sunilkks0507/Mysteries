@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>topic check</title>
+<style>html,body{overflow:auto!important;background:#0a1024} #viz{width:900px;height:620px;display:flex;flex-direction:column;position:relative} .stagebox{flex:1;min-height:0;position:relative} .stagebox canvas{position:absolute;inset:0;width:100%;height:100%} .ctrl{display:flex;flex-wrap:wrap;gap:10px;padding:10px;color:#f3ece0;font:14px sans-serif} .ctrl button{color:#f3ece0;background:#1a2244;border:1px solid #445;border-radius:99px;padding:6px 12px} .read{flex-basis:100%}</style>
+<script type="importmap">{ "imports": { "three": "../../vendor/three.module.min.js", "three/addons/controls/OrbitControls.js": "../../vendor/OrbitControls.js" } }</script>
+</head><body><div id="viz"></div>
+<script type="module">
+// Usage: check.html?topic=<id>&level=0..3   (level omitted = run all four, then stop on the last)
+const q = new URLSearchParams(location.search), id = q.get("topic"), only = q.get("level");
+const errs = [], R = window.__result = { id, errors: errs, done: false };
+addEventListener("error", e => errs.push("error: " + e.message));
+addEventListener("unhandledrejection", e => errs.push("rejection: " + (e.reason?.stack || e.reason)));
+const LV = ["explorer", "builder", "scholar", "frontier"];
+const need = (c, m) => { if (!c) errs.push(m); };
+try {
+  const T = (await import(`../js/topics/${id}.js`)).default;
+  need(T && T.id === id, "default export missing or id mismatch");
+  for (const k of ["title", "short", "hook", "color"]) need(typeof T[k] === "string" && T[k], `missing ${k}`);
+  need(Array.isArray(T.sources) && T.sources.length >= 3, "need >= 3 sources");
+  (T.sources || []).forEach(s => need(Array.isArray(s) && /^https:\/\//.test(s[1]), "bad source " + JSON.stringify(s)));
+  need(typeof T.model === "function", "model must be a function");
+  for (const lv of LV) {
+    const L = T.levels?.[lv]; need(L, "missing level " + lv); if (!L) continue;
+    for (const k of ["big", "analogy", "tryIt"]) need(typeof L[k] === "string" && L[k].length > 20, `${lv}.${k} missing/short`);
+    need(Array.isArray(L.story) && L.story.length >= 3, `${lv}.story needs >= 3 paragraphs`);
+    need(L.key && L.key.label && L.key.formula && L.key.note, `${lv}.key needs label, formula, note`);
+    need(Array.isArray(L.quiz) && L.quiz.length >= 3, `${lv}.quiz needs >= 3 questions`);
+    (L.quiz || []).forEach((x, i) => need(x.q && x.options?.length >= 3 && Number.isInteger(x.answer) && x.answer < x.options.length && x.why, `${lv}.quiz[${i}] malformed`));
+  }
+  R.words = LV.map(lv => (T.levels?.[lv]?.story || []).join(" ").split(/\s+/).length);
+  const host = document.getElementById("viz");
+  const run = only != null ? [+only] : [0, 1, 2, 3];
+  for (const lvl of run) {
+    host.innerHTML = ""; let stop;
+    try { stop = T.model(host, lvl); } catch (e) { errs.push(`model(level ${lvl}) threw: ${e.stack || e}`); }
+    await new Promise(r => setTimeout(r, 900));
+    if (lvl !== run[run.length - 1]) { try { stop?.(); } catch (e) { errs.push(`cleanup(level ${lvl}) threw: ${e}`); } }
+    else need(typeof stop === "function", "model must return a cleanup function");
+  }
+} catch (e) { errs.push("import failed: " + (e.stack || e)); }
+R.done = true;
+</script></body></html>
