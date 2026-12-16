@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Infinite City of Maths</title>
+<meta name="claude:search" content="An interactive 3D night city of mathematics. Fifteen towers along a spiral road, from counting and fractions to calculus, topology, chaos and Gödel. Every topic has four depth levels, from age 10 to PhD research, with a story, an analogy, the key formula, a hands-on model and a quiz.">
+<meta name="description" content="Learn maths from age 10 to PhD in a 3D city: 15 topics, 4 depth levels each, with interactive models and quizzes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e1030%27/%3E%3Crect x=%275%27 y=%2716%27 width=%276%27 height=%2712%27 fill=%27%238be08b%27/%3E%3Crect x=%2713%27 y=%279%27 width=%276%27 height=%2719%27 fill=%27%236fd3ff%27/%3E%3Crect x=%2721%27 y=%274%27 width=%276%27 height=%2724%27 fill=%27%23ffcf5a%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/maths.css">
+<script type="importmap">
+{ "imports": {
+  "three": "../vendor/three.module.min.js",
+  "three/addons/controls/OrbitControls.js": "../vendor/OrbitControls.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="city" aria-label="3D city of maths. Use the City map for a text list of every topic."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<header id="brand">
+  <h1>The Infinite City</h1>
+  <p>Maths from age 10 to the research frontier</p>
+  <a href="../index.html">← Edge of the Known island</a>
+</header>
+
+<nav id="dock" aria-label="Explore">
+  <div class="seg levels" role="radiogroup" aria-label="Depth level" id="lvsel"></div>
+  <button id="btn-map">City map</button>
+  <button id="btn-rand">Surprise me</button>
+</nav>
+
+<section id="intro" aria-labelledby="intro-h">
+  <div class="card">
+    <p class="quote">"Mathematics is the art of giving the same name to different things."<span>Henri Poincaré</span></p>
+    <h2 id="intro-h">The Infinite City</h2>
+    <p>A spiral road runs out from the centre of this city. Walk it and you travel the whole of mathematics: from counting and fractions near the middle, through shapes, chance and calculus, out to topology, chaos and infinity at the edge. The streets beyond go on into the fog, because maths never ends.</p>
+    <p>Every tower has four floors. Pick how deep you want to go:</p>
+    <ul class="lvkey" id="lvkey"></ul>
+    <p class="how">Drag to turn the city, scroll or pinch to zoom, and tap a tower to go inside. Each topic has a story, an everyday picture, the key idea, a model you can play with and a quiz. Get all three quiz answers right and that floor lights up.</p>
+    <div class="row">
+      <button id="btn-enter" class="primary">Enter the city</button>
+      <button id="btn-map2">Open the city map instead</button>
+    </div>
+    <p class="stamp">Researched December 2026</p>
+  </div>
+</section>
+
+<aside id="map" aria-label="City map" hidden>
+  <div class="maphead"><h2>City map</h2><button id="map-x" aria-label="Close city map">Close</button></div>
+  <div id="maplist"></div>
+</aside>
+
+<section id="topic" aria-modal="true" role="dialog" aria-labelledby="topic-h" hidden>
+  <div id="viz"></div>
+  <article id="page" tabindex="-1"></article>
+  <div id="topicnav">
+    <button id="t-prev" aria-label="Previous topic">←</button>
+    <button id="t-x">Back to the city</button>
+    <button id="t-next" aria-label="Next topic">→</button>
+  </div>
+</section>
+
+<noscript><p style="padding:2rem;color:#fff">This page needs JavaScript and WebGL to show the city.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
