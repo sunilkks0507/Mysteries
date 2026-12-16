@@ -14,6 +14,10 @@ Tap any light to open its case file: a plain-English explanation, an everyday an
 
 Content researched December 2026. Where results are pre-prints or company claims, the case file says so.
 
+## Physics World
+
+A sister site in [`physics/`](physics/): an interactive 3D solar system that teaches 15 physics topics at four depths, from age 10 to PhD. See [physics/README.md](physics/README.md).
+
 ## Run it
 
 It's a static site with no build step. Serve the folder with any static server:
