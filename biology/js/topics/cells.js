@@ -291,11 +291,12 @@ export default {
         const glow = (o, on) => o?.traverse?.(m => { if (m.material?.emissive) { m.material.emissive.set(on ? "#ffffff" : "#000000"); m.material.emissiveIntensity = on ? 0.35 : 0; } });
         glow(prev, false); glow(sel, true); say();
       };
+      let sizeSl = null;
       ui.toggle(MODES, i => {
         mode = i; groups.forEach((g, j) => (g.visible = j === i)); setSel(null);
         camGoal = i === 2 ? 4.2 : 13; sizeSl?.set(i === 2 ? 2 : 20);
       });
-      const sizeSl = ui.slider("Cell size (diameter)", 0.5, 100, 0.5, 20, v => { diam = v; say(); return `${v} µm`; });
+      sizeSl = ui.slider("Cell size (diameter)", 0.5, 100, 0.5, 20, v => { diam = v; say(); return `${v} µm`; });
       sizeSl.set(20);
 
       function say() {
