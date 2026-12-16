@@ -127,7 +127,7 @@ function openTopic(id, lv = level, keepScroll = false) {
   if (!same) lab?.flyTo(t);
   lab?.setPaused(true);
   try { cleanup = t.model(viz, lv) ?? null; } catch (err) { console.error(err); viz.textContent = "This model couldn't start in your browser."; }
-  const h = `#${id}/${lv}`; if (location.hash !== h) history.replaceState(null, "", h);
+  const h = `#${id}--${lv}`; if (location.hash !== h) history.replaceState(null, "", h);
   if (!same) file.focus({ preventScroll: true });
 }
 function closeTopic() {
@@ -144,6 +144,6 @@ addEventListener("keydown", e => {
   if (current && e.key === "ArrowRight") step(1);
   if (current && e.key === "ArrowLeft") step(-1);
 });
-const fromHash = () => { const [id, lv] = location.hash.slice(1).split("/"); if (id && TOPICS.some(t => t.id === id)) openTopic(id, LEVELS.some(l => l.id === lv) ? lv : level); };
+const fromHash = () => { const [id, lv] = location.hash.slice(1).split(/--|\//); if (id && TOPICS.some(t => t.id === id)) openTopic(id, LEVELS.some(l => l.id === lv) ? lv : level); };
 addEventListener("hashchange", fromHash);
 refreshProgress(); fromHash();

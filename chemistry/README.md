@@ -9,4 +9,4 @@ a 3-question quiz per level and sources. Static site, no build step. Uses Three.
 - `js/kit.js`: shared helpers (2D/3D stages, controls, ball-and-stick molecules, 3D labels)
 - `dev/`: `node chemistry/dev/check.mjs` validates every topic; `node chemistry/dev/render.mjs <id>` screenshots a topic at all levels
 
-Open `chemistry/index.html` through any static server. Deep links: `index.html#bonding/scholar`.
+Open `chemistry/index.html` through any static server. Deep links: `index.html#bonding--scholar`.
